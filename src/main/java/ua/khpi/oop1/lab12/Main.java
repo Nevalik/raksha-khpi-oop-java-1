@@ -273,6 +273,21 @@ public class Main {
 
         thrown = false;
         try {
+            Device[] huge = { new Device(1, Double.MAX_VALUE), new Device(2, Double.MAX_VALUE) };
+            ObjectArrayService.totalPower(huge, 2);
+        } catch (IllegalArgumentException e) {
+            thrown = true;
+        }
+        check("totalPower: переповнення суми (2 x Double.MAX_VALUE)", thrown, result);
+
+        Device[] maxAndZero = { new Device(1, Double.MAX_VALUE), new Device(2, 0.0) };
+        check("totalPower: Double.MAX_VALUE без переповнення",
+                ObjectArrayService.totalPower(maxAndZero, 2) == Double.MAX_VALUE, result);
+
+
+
+        thrown = false;
+        try {
             ObjectArrayService.removeDuplicates(data, data.length + 1);
         } catch (IllegalArgumentException e) {
             thrown = true;

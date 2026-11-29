@@ -71,6 +71,9 @@ final class ObjectArrayService {
         double sum = 0.0;
         for (int index = 0; index < size; index++) {
             sum += data[index].power();
+            if (Double.isInfinite(sum)) {
+                throw new IllegalArgumentException("Значення суми потужностей переповнене");
+            }
         }
         return sum;
     }
