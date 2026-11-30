@@ -8,108 +8,43 @@ final class Sensor {
     private final double value;
     private final boolean isValid;
 
-
-
     /**
      * Створює датчик із перевіркою вхідних даних.
-     *
      * @param id      ідентифікатор, не {@code null} і не порожній
      * @param value   показ датчика, скінченне число
      * @param isValid {@code true}, якщо датчик справний
      * @throws IllegalArgumentException якщо {@code id} дорівнює {@code null} або порожній, або {@code value} є {@code NaN} чи нескінченним
      */
-
     Sensor(String id, double value, boolean isValid) {
-        if (id == null || id.isBlank())  {
-            throw new IllegalArgumentException("недопустиме значення id");
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("id не має бути null або порожнім");
         }
-        if (Double.isInfinite(value)) {
-            throw new IllegalArgumentException("value має бути скінченним числом");
+        if (Double.isNaN(value) || Double.isInfinite(value)) {
+            throw new IllegalArgumentException("value має бути скінченним числом, отримано: " + value);
         }
         this.id = id;
         this.value = value;
         this.isValid = isValid;
     }
 
-
     /**
      * @return ідентифікатор датчика
      */
-    String id(){
+    String id() {
         return id;
     }
+
     /**
-     * @return значення датчика
+     * @return показ датчика
      */
-    double value(){
+    double value() {
         return value;
     }
 
     /**
-     * @return справність датчика
+     * @return {@code true}, якщо датчик справний
      */
-    boolean isValid(){
+    boolean isValid() {
         return isValid;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
