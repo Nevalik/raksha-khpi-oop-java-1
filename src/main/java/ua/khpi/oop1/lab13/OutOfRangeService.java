@@ -1,7 +1,7 @@
 package ua.khpi.oop1.lab13;
 
 /**
- * Завдання A: відбір показів за межами замкненого інтервалу [𝐿, H].
+ * Завдання A: відбір показів за межами замкненого інтервалу [L, H].
  * Сервіс не має власного стану. Вхідний масив і датчики не змінюються.
  */
 final class OutOfRangeService {
@@ -22,7 +22,7 @@ final class OutOfRangeService {
             throw new IllegalArgumentException("нижня межа " + low + " більша за верхню " + high);
         }
         if (logicalSize < 0 || logicalSize > sensors.length) {
-            throw new IllegalArgumentException("недопустимий логічний розмір " + logicalSize);
+            throw new IllegalArgumentException("недопустимий логічний розмір " + logicalSize + ": має бути від 0 до " + sensors.length);
         }
         for (int index = 0; index < logicalSize; index++) {
             requireElement(sensors[index], index);
