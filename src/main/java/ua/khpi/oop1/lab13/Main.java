@@ -345,5 +345,8 @@ public class Main {
 
         System.out.println();
         System.out.println("Пройдено: " + result[0] + ", помилок: " + result[1]);
+        if (result[1] > 0) {
+            System.exit(1);
+        }
     }
 }

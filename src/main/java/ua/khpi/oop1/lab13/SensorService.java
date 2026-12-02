@@ -55,11 +55,12 @@ final class SensorService {
     /**
      * Обчислює середнє значення показів справних датчиків.
      * Якщо справних датчиків немає (зокрема logicalSize == 0), повертає {@link Double#NaN} як ознаку відсутності середнього.
+     * Середнє скінченних чисел завжди скінченне, тому переповнення проміжної суми не є помилкою:
+     * якщо звичайна сума виходить за межі double, середнє обчислюється як сума доданків value / count.
      * @param sensors     масив датчиків
      * @param logicalSize кількість зайнятих комірок, 0 &le; logicalSize &le; sensors.length
      * @return середнє справних показів або {@code NaN}, якщо справних немає
      * @throws IllegalArgumentException якщо масив {@code null}, розмір поза межами або в логічній частині є {@code null}
-     * @throws ArithmeticException      якщо сума справних показів виходить за межі double
      */
     static double avgValid(Sensor[] sensors, int logicalSize) {
         validateInput(sensors, logicalSize);
@@ -68,15 +69,23 @@ final class SensorService {
         for (int index = 0; index < logicalSize; index++) {
             if (sensors[index].isValid()) {
                 sum += sensors[index].value();
-                if (!Double.isFinite(sum)) {
-                    throw new ArithmeticException("сума справних показів переповнює double (індекс " + index + ")");
-                }
                 count++;
             }
         }
         if (count == 0) {
             return Double.NaN;
         }
-        return sum / count;
+        if (Double.isFinite(sum)) {
+            return sum / count;
+        }
+        // Проміжна сума переповнила double, хоча середнє скінченне: ділимо кожен доданок на count.
+        // Кожен доданок за модулем не перевищує найбільший показ, тому часткові суми теж скінченні.
+        double scaledSum = 0.0;
+        for (int index = 0; index < logicalSize; index++) {
+            if (sensors[index].isValid()) {
+                scaledSum += sensors[index].value() / count;
+            }
+        }
+        return scaledSum;
     }
 }
