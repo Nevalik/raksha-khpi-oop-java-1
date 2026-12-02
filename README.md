@@ -4,13 +4,13 @@
 
 ```bash
 mvn compile
-java -cp target/classes ua.khpi.oop1.lab12.Main
+java -cp target/classes ua.khpi.oop1.lab13.Main
 ```
 
 ## Генерація Javadoc
 
 ```bash
-javadoc -encoding UTF-8 -package -sourcepath src/main/java -d docs/api ua.khpi.oop1.lab12
+javadoc -encoding UTF-8 -package -sourcepath src/main/java -d docs/api ua.khpi.oop1.lab13
 ```
 
 Результат з'являється в `docs/api/`; відкрийте `docs/api/index.html` у браузері. Усі класи пакета передаються разом: інакше `javadoc` не знайде залежних класів (помилка `cannot find symbol` для `Device`). Каталог `docs/api/` згенерований, його додано до `.gitignore` і до Git не потрапляє.
@@ -29,3 +29,4 @@ javadoc -encoding UTF-8 -package -sourcepath src/main/java -d docs/api ua.khpi.o
 10. [Звіт лабораторної роботи №10](docs/lab10/REPORT.md)
 11. [Звіт лабораторної роботи №11](docs/lab11/REPORT.md)
 12. [Звіт лабораторної роботи №12](docs/lab12/REPORT.md)
+13. [Звіт лабораторної роботи №13](docs/lab13/REPORT.md)
