@@ -1,0 +1,19 @@
+help
+convert C F 0
+convert F C 32
+convert C F 36.6
+convert C C 5
+convert C F -273.15
+convert C F -273.16
+convert F C -459.67
+convert F C -459.68
+convert K F 10
+convert C F abc
+convert C F NaN
+convert C F -300
+convert C F
+convert C F 1 2
+help now
+unknown
+convert C F 100
+exit
