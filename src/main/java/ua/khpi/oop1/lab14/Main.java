@@ -26,7 +26,7 @@ public final class Main {
                     console.println();
                     break;
                 }
-                String line = scanner.nextLine().strip();
+                String line = scanner.nextLine().replace("\uFEFF", "").strip();
                 if (line.equals("exit")) {
                     break;
                 }
