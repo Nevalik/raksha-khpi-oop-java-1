@@ -35,5 +35,26 @@ public final class TableDemo {
         w = formatter.widths(edge, 2);
         out.println("ширини: " + w[0] + ", " + w[1] + ", " + w[2]);
         out.println(formatter.format(edge, 2));
+
+        out.println(" перевірка параметрів ");
+        TableEntry[] withHole = {new TableEntry("A", "a", 1), null};
+        show(out, formatter, "rows = null", null, 0);
+        show(out, formatter, "size = -1", sample, -1);
+        show(out, formatter, "size > довжини", sample, 3);
+        show(out, formatter, "null усередині розміру", withHole, 2);
+        show(out, formatter, "null після розміру", withHole, 1);
+        show(out, formatter, "size = довжині", sample, 2);
+        show(out, formatter, "Integer.MAX_VALUE",
+                new TableEntry[] {new TableEntry("M", "max", Integer.MAX_VALUE)}, 1);
+    }
+
+    private static void show(PrintStream out, TableFormatter formatter, String label,
+                             TableEntry[] rows, int size) {
+        out.println("[" + label + "]");
+        try {
+            out.println(formatter.format(rows, size));
+        } catch (IllegalArgumentException exception) {
+            out.println("помилка: " + exception.getMessage());
+        }
     }
 }

@@ -21,6 +21,7 @@ public final class TableFormatter {
      * @return масив із трьох ширин: ID, назва, значення
      */
     public int[] widths(TableEntry[] rows, int size) {
+        check(rows, size);
         int[] w = {ID.length(), NAME.length(), VALUE.length()};
         for (int i = 0; i < size; i++) {
             w[0] = Math.max(w[0], rows[i].id().length());
@@ -39,9 +40,6 @@ public final class TableFormatter {
      * @throws IllegalArgumentException якщо {@code rows} дорівнює {@code null} або {@code size} виходить за межі масиву
      */
     public String format(TableEntry[] rows, int size) {
-        if (rows == null || size < 0 || size > rows.length) {
-            throw new IllegalArgumentException("некоректне сховище");
-        }
         int[] w = widths(rows, size);
         StringBuilder out = new StringBuilder();
         line(out, ID, NAME, VALUE, w);
@@ -50,6 +48,20 @@ public final class TableFormatter {
             line(out, rows[i].id(), rows[i].name(), Integer.toString(rows[i].value()), w);
         }
         return out.toString();
+    }
+
+    private void check(TableEntry[] rows, int size) {
+        if (rows == null) {
+            throw new IllegalArgumentException("масив записів дорівнює null");
+        }
+        if (size < 0 || size > rows.length) {
+            throw new IllegalArgumentException("логічний розмір виходить за межі масиву");
+        }
+        for (int i = 0; i < size; i++) {
+            if (rows[i] == null) {
+                throw new IllegalArgumentException("запис на позиції " + i + " дорівнює null");
+            }
+        }
     }
 
     private void line(StringBuilder out, String id, String name, String value, int[] w) {

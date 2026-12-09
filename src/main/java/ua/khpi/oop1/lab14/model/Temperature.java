@@ -15,6 +15,8 @@ public final class Temperature {
     private static final double ABSOLUTE_ZERO_C = -273.15;
     private static final double ABSOLUTE_ZERO_F = -459.67;
 
+    private static final double SAFE_FACTOR_LIMIT = Double.MAX_VALUE / 9.0;
+
     private final double value;
     private final String scale;
 
@@ -83,8 +85,30 @@ public final class Temperature {
             return this;
         }
         if (scale.equals(CELSIUS)) {
-            return new Temperature(value * 9.0 / 5.0 + 32.0, FAHRENHEIT);
+            return new Temperature(requireFinite(celsiusToFahrenheit(value)), FAHRENHEIT);
         }
-        return new Temperature((value - 32.0) * 5.0 / 9.0, CELSIUS);
+        return new Temperature(requireFinite(fahrenheitToCelsius(value)), CELSIUS);
+    }
+
+    private static double celsiusToFahrenheit(double celsius) {
+        if (Math.abs(celsius) <= SAFE_FACTOR_LIMIT) {
+            return celsius * 9.0 / 5.0 + 32.0;
+        }
+        return celsius / 5.0 * 9.0 + 32.0;
+    }
+
+    private static double fahrenheitToCelsius(double fahrenheit) {
+        double shifted = fahrenheit - 32.0;
+        if (Math.abs(shifted) <= SAFE_FACTOR_LIMIT) {
+            return shifted * 5.0 / 9.0;
+        }
+        return shifted / 9.0 * 5.0;
+    }
+
+    private static double requireFinite(double result) {
+        if (!Double.isFinite(result)) {
+            throw new IllegalArgumentException("результат виходить за межі допустимого діапазону");
+        }
+        return result;
     }
 }
