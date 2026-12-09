@@ -3,17 +3,34 @@
 ## Збірка та запуск
 
 ```bash
-mvn compile
-java -cp target/classes ua.khpi.oop1.lab13.Main
+mvn clean package
+java -cp target/classes ua.khpi.oop1.lab14.Main
+```
+
+Програма читає команди зі стандартного вводу до `exit` або кінця вводу. Команди: `convert C F <значення>`, `convert F C <значення>`, `help`.
+
+Сценарний запуск із файлу:
+```bash
+java -cp target/classes ua.khpi.oop1.lab14.Main < docs/lab14/scenario.txt
+```
+
+У PowerShell:
+```powershell
+Get-Content docs/lab14/scenario.txt | java -cp target/classes ua.khpi.oop1.lab14.Main
+```
+
+Демонстрація поглибленого рівня A (табличний звіт змінної ширини):
+```bash
+java -cp target/classes ua.khpi.oop1.lab14.TableDemo
 ```
 
 ## Генерація Javadoc
 
 ```bash
-javadoc -encoding UTF-8 -package -sourcepath src/main/java -d docs/api ua.khpi.oop1.lab13
+javadoc -encoding UTF-8 -package -sourcepath src/main/java -d docs/api -subpackages ua.khpi.oop1.lab14
 ```
 
-Результат з'являється в `docs/api/`; відкрийте `docs/api/index.html` у браузері. Усі класи пакета передаються разом: інакше `javadoc` не знайде залежних класів (помилка `cannot find symbol` для `Device`). Каталог `docs/api/` згенерований, його додано до `.gitignore` і до Git не потрапляє.
+Результат з'являється в `docs/api/`; відкрийте `docs/api/index.html` у браузері. Код лабораторної роботи розкладено по підпакетах `model`, `service` і `ui`, тому замість одного пакета передається `-subpackages`: інакше `javadoc` опише лише `Main` і `TableDemo`. Каталог `docs/api/` згенерований, його додано до `.gitignore` і до Git не потрапляє.
 
 ## Звіти з лабораторних робіт
 
@@ -30,3 +47,4 @@ javadoc -encoding UTF-8 -package -sourcepath src/main/java -d docs/api ua.khpi.o
 11. [Звіт лабораторної роботи №11](docs/lab11/REPORT.md)
 12. [Звіт лабораторної роботи №12](docs/lab12/REPORT.md)
 13. [Звіт лабораторної роботи №13](docs/lab13/REPORT.md)
+14. [Звіт лабораторної роботи №14](docs/lab14/REPORT.md)

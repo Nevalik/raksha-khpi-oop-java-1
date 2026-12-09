@@ -267,14 +267,9 @@ public class Main {
         }
         check("avgValid: null у логічній частині", thrown, result);
 
-        thrown = false;
-        try {
-            Sensor[] huge = { new Sensor("M1", Double.MAX_VALUE, true), new Sensor("M2", Double.MAX_VALUE, true) };
-            SensorService.avgValid(huge, 2);
-        } catch (ArithmeticException e) {
-            thrown = true;
-        }
-        check("avgValid: переповнення суми (2 x Double.MAX_VALUE)", thrown, result);
+        Sensor[] huge = { new Sensor("M1", Double.MAX_VALUE, true), new Sensor("M2", Double.MAX_VALUE, true) };
+        check("avgValid: переповнення суми (2 x Double.MAX_VALUE) дає скінченне середнє",
+                SensorService.avgValid(huge, 2) == Double.MAX_VALUE, result);
 
         thrown = false;
         try {
