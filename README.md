@@ -1,26 +1,25 @@
 # Ракша Вадим КН-925А
 
+Консольний перетворювач одиниць довжини (`m2cm`, `cm2m`), запакований у виконуваний JAR-файл (варіант 1, ЛР № 16). Середовище: JDK 21, Maven 3.9+, Windows 10/11 або Linux.
+
 ## Збірка та запуск
 
 ```bash
 mvn clean package
-java -cp target/classes ua.khpi.oop1.lab15.Main
+java -jar target/lab16-1.0-SNAPSHOT.jar m2cm 2.5
 ```
 
-За замовчуванням програма працює з файлом `conversions.txt`. Шлях до файлу (зокрема зі шляхом із пробілом) можна передати аргументом:
+- **Аргументи та вхід:** `<m2cm|cm2m> <невід'ємне_число>` (скінченне число `double` з крапкою, UTF-8) або `--help` для довідки. Зібраний JAR запускається з кореня проєкту чи будь-якого іншого каталогу без залежності від робочої теки.
+- **Очікуваний результат:** для `m2cm 2.5` виводиться `250 см` (код `0`); для невідомої одиниці чи некоректних аргументів (наприклад, `km2m 5`) виводиться повідомлення про помилку й коротка підказка в `stderr` (код `2`).
+- **Обмеження:** підтримуються лише регістрозалежні напрями `m2cm` і `cm2m`, невід'ємні скінченні значення без переповнення `double`; зовнішні бібліотеки та вбудовані ресурси не використовуються.
+
+## Генерація Javadoc
 
 ```bash
-java -cp target/classes ua.khpi.oop1.lab15.Main "результати конвертації.txt"
+javadoc -encoding UTF-8 -d docs/api -sourcepath src/main/java -subpackages ua.khpi.oop1.lab16
 ```
 
-Програма читає команди зі стандартного вводу до `exit` або кінця вводу. Команди: `convert C F <значення>`, `convert F C <значення>`, `list`, `save`, `load`, `help`, `exit`.
-
-Демонстрація поглибленого рівня A (експорт і читання 12-байтних двійкових записів):
-
-```bash
-java -cp target/classes ua.khpi.oop1.lab15.Main --export-bin docs/lab15/data/readings.txt readings.bin
-java -cp target/classes ua.khpi.oop1.lab15.Main --show-bin readings.bin
-```
+Результат зберігається у `docs/api/` (каталог додано до `.gitignore`).
 
 ## Звіти з лабораторних робіт
 
@@ -39,3 +38,4 @@ java -cp target/classes ua.khpi.oop1.lab15.Main --show-bin readings.bin
 13. [Звіт лабораторної роботи №13](docs/lab13/REPORT.md)
 14. [Звіт лабораторної роботи №14](docs/lab14/REPORT.md)
 15. [Звіт лабораторної роботи №15](docs/lab15/REPORT.md)
+16. [Звіт лабораторної роботи №16](docs/lab16/REPORT.md)
