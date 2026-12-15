@@ -142,7 +142,7 @@ public final class ReadingStore {
                     }
                     int channel = Integer.parseInt(channelText.substring(1));
                     String valueText = line.substring(space + 1);
-                    if (valueText.chars().anyMatch(Character::isWhitespace)) {
+                    if (hasWhitespace(valueText)) {
                         throw new IllegalArgumentException("invalid whitespace");
                     }
                     double value = Double.parseDouble(valueText);
@@ -161,5 +161,14 @@ public final class ReadingStore {
         System.arraycopy(candidate, 0, readings, 0, count);
         Arrays.fill(readings, count, readings.length, null);
         size = count;
+    }
+
+    private static boolean hasWhitespace(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            if (Character.isWhitespace(text.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -115,8 +115,10 @@ public final class Main {
             }
         } catch (IOException ex) {
             err.println("error: " + describeIoError(ex));
+            System.exit(1);
         } catch (IllegalArgumentException ex) {
             err.println("error: " + ex.getMessage());
+            System.exit(1);
         }
     }
 
